@@ -29,6 +29,8 @@
   iPhone 11 (Playwright, `vite preview` :5180): 0 errores, sin overflow. Para publicar en GitHub: 2 modelos >100 MB
   (canora-spanish-int8 114.7 MB, es_AR-daniela-high 114.2 MB) → hay que partirlos y que el cargador los reensamble.
   El repo ANIMA es privado (Pages privado = plan de pago) → decidir con el usuario dónde publicar.
+  Cine MX con voces de personaje (env `ANIMA_WEB=/home/user/ANIMA_P16/App_web`): Narrador P13 4.64 s en 22.9 s,
+  Daniel P13 3.72 s en 17.6 s, Elena P13 2.84 s en 13.6 s; ASR transcribe las 3 frases correctamente.
 - **SILLA 04/07 v2 (2026-12-08, pedido «que el video vaya acorde al audio») — ~97 %:**
   - HECHO (498/498, tsc OK): ASR offline aprobado/instalado (faster-whisper + Whisper small int8) → `sillaTranscript.ts`;
     subtítulos por palabra (`src/cinema/shared/wordSubtitles.ts`); re-dirección en 10 escenas A–J ancladas a pausas
