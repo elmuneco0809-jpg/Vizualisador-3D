@@ -7,7 +7,19 @@
   (código P16, 18 MB). Verificado aquí: `npm ci` OK, `tsc --noEmit` 0 errores; `npm run build` FALLA porque necesita
   `../App_web/cinema.html` (la app compilada original, solo dentro del ZIP de Drive; el conector de Drive no puede bajar
   96 MB por parte). Riesgo corregido: el push URL viejo (`Anima-3D-studio`) ahora caería en ese repo nuevo → cambiado a
-  `Vizualisador-3D.git`. Pendiente: que el usuario diga qué hacer con ANIMA (continuarla, fusionar, publicar).
+  `Vizualisador-3D.git`. **Decisión del usuario: ANIMA será la APP PRINCIPAL.** Comparación de código: ANIMA contiene
+  los 269 .ts/.tsx de Vizualisador (252 idénticos, 17 ampliados: sonido/música/voz/Human Studio) + 27 propios
+  (acuático, fusión…), incluido SILLA, iPhone y el export a tiempo real. Para compilar faltan `cinema.html` + 127
+  recursos públicos (71 de voz, 44 de producciones, 9 renders) que solo están en `App_web` (ZIP de Drive).
+- **Cine MX funcionando en la sesión (2026-12-14):** entorno cloud nuevo «ANIMA 3D Studio» (aprobado por el usuario:
+  huggingface.co, cas-bridge.xethub.hf.co, cdn-lfs.hf.co, cdn-lfs-us-1.hf.co, us.aws.cdn.hf.co). Pesos Chatterbox
+  es-mx-latam bajados con el instalador de ANIMA (`prepare_mexico_backend.py /home/user/cine_mx`; descarga grande se
+  cortó a 1.99 GB → reanudada con `curl -C -`); SHA-256 OK, 3,206,769,963 bytes = respaldo de Drive. Python 3.11 venv
+  `/home/user/cine_mx_venv` (torch/torchaudio 2.8.0 + requirements + `setuptools<81`, porque perth usa pkg_resources).
+  Prueba real (`scratchpad/cinemx_test.py`, voz de fábrica mx-stock, 4 hilos): carga 13 s, ~3.8–6.8× más lento que
+  tiempo real, RAM pico 4.95 GiB. ASR (Whisper small): semilla 7 transcribe exacto; otra semilla deformó «el valle…
+  lo sabía» → para producción hay que generar tomas y validarlas con ASR (regenerar si no coinciden). Las voces de
+  personaje (Daniel/Elena/Narrador P13, Lucía…) usan WAV de referencia que también están en `App_web`.
 - **SILLA 04/07 v2 (2026-12-08, pedido «que el video vaya acorde al audio») — ~97 %:**
   - HECHO (498/498, tsc OK): ASR offline aprobado/instalado (faster-whisper + Whisper small int8) → `sillaTranscript.ts`;
     subtítulos por palabra (`src/cinema/shared/wordSubtitles.ts`); re-dirección en 10 escenas A–J ancladas a pausas

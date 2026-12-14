@@ -140,6 +140,9 @@ Recursos, Taller, Estudio, Exportar. Prioridad: 1 exportación+audio, 2 estabili
   `https://github.com/elmuneco0809-jpg/Vizualisador-3D.git` (autorizado en la sesión con add_repo push). NUNCA empujar
   Vizualisador al repo ANIMA ni desde `/home/user/anima-3d-studio` (clon viejo cuyo remoto ahora apunta a ANIMA).
   Clon de lectura de ANIMA: `/home/user/ANIMA_P16` (su build exige la carpeta `App_web` del ZIP de 534 MB en Drive).
+  **ANIMA = app principal (decisión del usuario, dic-14).** Cine MX (Chatterbox es-MX, 3.2 GB) corre en la sesión
+  cloud: entorno «ANIMA 3D Studio» permite Hugging Face; pesos en `/home/user/cine_mx`, venv `/home/user/cine_mx_venv`
+  (ver DEVELOPMENT_PROGRESS). No corre en iPhone; las tomas generadas sí se usan en los videos.
 - Raíz git = este directorio (`/home/user/work_src` en la sesión cloud).
 
 ## Eficiencia de contexto
