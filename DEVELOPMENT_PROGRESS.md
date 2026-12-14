@@ -31,6 +31,14 @@
   El repo ANIMA es privado (Pages privado = plan de pago) → decidir con el usuario dónde publicar.
   Cine MX con voces de personaje (env `ANIMA_WEB=/home/user/ANIMA_P16/App_web`): Narrador P13 4.64 s en 22.9 s,
   Daniel P13 3.72 s en 17.6 s, Elena P13 2.84 s en 13.6 s; ASR transcribe las 3 frases correctamente.
+- **ANIMA usada en la sesión con Cine MX conectado (2026-12-14; el usuario pidió NO publicar aún):** servidor
+  `/home/user/cine_mx_venv/bin/python Codigo_fuente/scripts/voice-lab/mexico_backend.py --web Codigo_fuente/dist
+  --models /home/user/cine_mx/checkpoints --source /home/user/cine_mx/source --threads 4 --port 8765` (sirve la app +
+  `/api/voice/mexico/{status,synthesize}`). Robot de UI: `scratchpad/anima_voice_ui.cjs <url> <outDir> "<guion>"`
+  (iPhone 11; Voice Studio Dual → Voz neuronal y diálogo → Preparar → Generar pendientes → Escuchar mezcla; OJO:
+  «Generar pendientes» queda deshabilitado al no haber pendientes → esperar a «Preparar intervenciones»; la mezcla es
+  `audio[aria-label="Mezcla de conversación"]`). Resultado: guion de 4 líneas (Narrador/Daniel/Elena Cine + Daniel
+  natural Canora) → 4 tomas en 55 s con el modelo ya cargado, mezcla 15.83 s, ASR exacto en las 4, 0 errores.
 - **SILLA 04/07 v2 (2026-12-08, pedido «que el video vaya acorde al audio») — ~97 %:**
   - HECHO (498/498, tsc OK): ASR offline aprobado/instalado (faster-whisper + Whisper small int8) → `sillaTranscript.ts`;
     subtítulos por palabra (`src/cinema/shared/wordSubtitles.ts`); re-dirección en 10 escenas A–J ancladas a pausas
