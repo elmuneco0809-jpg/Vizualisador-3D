@@ -1,6 +1,13 @@
 # DEVELOPMENT_PROGRESS — Pedro Unified Studio (vizualisador 3D)
 
 ## Estado actual (actualizar en cada etapa)
+- **ANIMA 3D STUDIO P16 en Drive/GitHub (2026-12-14):** el usuario subió a Drive la carpeta «FER STUDIOS — ANIMA 3D
+  STUDIO P16 COMPLETE» (10 ZIP, 3.75 GB: motor 534 MB en 6 partes + 7 ZIP de pesos de voz «Cine MX» 3.2 GB + instalador
+  offline 11 MB; manifiesto SHA-256, restaurador Python y cuaderno Colab) y creó el repo privado `ANIMA-3D-studio`
+  (código P16, 18 MB). Verificado aquí: `npm ci` OK, `tsc --noEmit` 0 errores; `npm run build` FALLA porque necesita
+  `../App_web/cinema.html` (la app compilada original, solo dentro del ZIP de Drive; el conector de Drive no puede bajar
+  96 MB por parte). Riesgo corregido: el push URL viejo (`Anima-3D-studio`) ahora caería en ese repo nuevo → cambiado a
+  `Vizualisador-3D.git`. Pendiente: que el usuario diga qué hacer con ANIMA (continuarla, fusionar, publicar).
 - **SILLA 04/07 v2 (2026-12-08, pedido «que el video vaya acorde al audio») — ~97 %:**
   - HECHO (498/498, tsc OK): ASR offline aprobado/instalado (faster-whisper + Whisper small int8) → `sillaTranscript.ts`;
     subtítulos por palabra (`src/cinema/shared/wordSubtitles.ts`); re-dirección en 10 escenas A–J ancladas a pausas

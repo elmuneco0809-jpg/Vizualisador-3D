@@ -134,6 +134,12 @@ Recursos, Taller, Estudio, Exportar. Prioridad: 1 exportación+audio, 2 estabili
   medios pesados de docs y ZIP ignorados en .gitignore). `gh-pages` = build publicado. `main` = versión actual (merge `-s ours` dic-08; la historia antigua de main sigue
   en su historial). Subir main: `git push origin HEAD:main` (fast-forward). Renombrar/borrar repos: el proxy de la
   sesión lo bloquea (403) → lo hace el usuario en GitHub. github.io y la API de Pages también dan 403 desde la sesión.
+- **OJO (dic-14):** el usuario creó un repo NUEVO y privado `elmuneco0809-jpg/ANIMA-3D-studio` (otra línea: ANIMA 3D
+  STUDIO v1.3.0-P16 «Aquatic Realism», respaldo en Drive «FER STUDIOS — ANIMA 3D STUDIO P16 COMPLETE»). Como GitHub
+  ignora mayúsculas, el nombre viejo `Anima-3D-studio` YA NO redirige a Vizualisador: el push URL quedó en
+  `https://github.com/elmuneco0809-jpg/Vizualisador-3D.git` (autorizado en la sesión con add_repo push). NUNCA empujar
+  Vizualisador al repo ANIMA ni desde `/home/user/anima-3d-studio` (clon viejo cuyo remoto ahora apunta a ANIMA).
+  Clon de lectura de ANIMA: `/home/user/ANIMA_P16` (su build exige la carpeta `App_web` del ZIP de 534 MB en Drive).
 - Raíz git = este directorio (`/home/user/work_src` en la sesión cloud).
 
 ## Eficiencia de contexto
