@@ -20,6 +20,15 @@
   tiempo real, RAM pico 4.95 GiB. ASR (Whisper small): semilla 7 transcribe exacto; otra semilla deformó «el valle…
   lo sabía» → para producción hay que generar tomas y validarlas con ASR (regenerar si no coinciden). Las voces de
   personaje (Daniel/Elena/Narrador P13, Lucía…) usan WAV de referencia que también están en `App_web`.
+- **App_web recuperada y ANIMA compila (2026-12-14):** el usuario compartió con enlace la carpeta PARTES_ZIP (el
+  conector de Drive no pudo: «OAuth scopes do not allow sharing»); entorno + `drive.usercontent.google.com`; 6 partes
+  bajadas → `RECONSTRUIR_ZIPS_DRIVE.py --only ANIMA_3D_STUDIO_v1.3.0-P16_Aquatic_Realism.zip` → SHA-256 59d9c377… OK
+  (534,853,535 B). Extraído en `/home/user/anima_zip/ANIMA_3D_STUDIO` (Codigo_fuente idéntico al repo). Symlink
+  `/home/user/ANIMA_P16/App_web` → ahí (excluido en .git/info/exclude). `npm run build` OK (2137 módulos, dist 660 MB,
+  215 archivos = App_web). Pruebas ANIMA: fusion, voice, multispeaker, avian, rodent, aquatic → 6/6 exit 0. Humo en
+  iPhone 11 (Playwright, `vite preview` :5180): 0 errores, sin overflow. Para publicar en GitHub: 2 modelos >100 MB
+  (canora-spanish-int8 114.7 MB, es_AR-daniela-high 114.2 MB) → hay que partirlos y que el cargador los reensamble.
+  El repo ANIMA es privado (Pages privado = plan de pago) → decidir con el usuario dónde publicar.
 - **SILLA 04/07 v2 (2026-12-08, pedido «que el video vaya acorde al audio») — ~97 %:**
   - HECHO (498/498, tsc OK): ASR offline aprobado/instalado (faster-whisper + Whisper small int8) → `sillaTranscript.ts`;
     subtítulos por palabra (`src/cinema/shared/wordSubtitles.ts`); re-dirección en 10 escenas A–J ancladas a pausas
