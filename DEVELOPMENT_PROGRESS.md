@@ -55,6 +55,13 @@
   `dist` servido por http.server, sin cargar Chatterbox) → MP4 1080×1920 30 fps 2700 cuadros 90.0 s H.264+AAC,
   −14.3 LUFS, pico −0.9 dBFS; fondo musical −5 dB (revelación) a −12 dB (calma) respecto a la voz. Entregado con SRT,
   máster de narración, 19 clips, proyecto editable y retratos (commits ANIMA hasta d0b8aa8).
+  **rev2 (pedido «todas se parecen… variar texturas, colores, rasgos»):** genes heredables de pigmentación/patrón/forma
+  en `fictionalGenetics.ts` (vientre, patrón y gola de color; contrasombreado, rayas, rosetas, montura, pecas, gola de
+  exhibición, curvatura de cuernos, púas de gola, oreja redonda) con herencia por DOMINANCIA (`DOMINANT_TRAIT_KEYS`,
+  ya no promedia colores) y `PIGMENT_DEFAULTS` para especies nuevas; shader `megafauna-skin-v4` (máscaras por normal
+  de mundo, patrón en metros escalado por edad, rosetas jaguar con `mgCell`, material de gola con ocelos y puntas de
+  púa); rig: `frillSkin`, `hornCurve`, `frillSpikes`, `earRound`. 7 paletas distintas, retratos regenerados, prueba
+  nueva de distinción por pares + herencia (test:gen001 OK, tsc OK). Commit ANIMA e986154; re-export 9:16 en curso.
 - **Cine MX con emociones (ANIMA, 2026-12-15, pedido «¿Podrías mejorar nuestras voces buenas? … más humanas… con
   emociones»):** solo en el clon local `/home/user/ANIMA_P16`, rama `claude/presa-cine-mx` (commits 4fde46e, 73c2eb1,
   1bf5ad5; sin push: no autorizado). `scripts/voice-lab/cine_mx_emotions.py` mapea las 20 emociones de `VoiceActing`
