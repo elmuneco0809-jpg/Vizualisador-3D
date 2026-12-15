@@ -39,6 +39,19 @@
   «Generar pendientes» queda deshabilitado al no haber pendientes → esperar a «Preparar intervenciones»; la mezcla es
   `audio[aria-label="Mezcla de conversación"]`). Resultado: guion de 4 líneas (Narrador/Daniel/Elena Cine + Daniel
   natural Canora) → 4 tomas en 55 s con el modelo ya cargado, mezcla 15.83 s, ASR exacto en las 4, 0 errores.
+- **Cine MX con emociones (ANIMA, 2026-12-15, pedido «¿Podrías mejorar nuestras voces buenas? … más humanas… con
+  emociones»):** solo en el clon local `/home/user/ANIMA_P16`, rama `claude/presa-cine-mx` (commits 4fde46e, 73c2eb1,
+  1bf5ad5; sin push: no autorizado). `scripts/voice-lab/cine_mx_emotions.py` mapea las 20 emociones de `VoiceActing`
+  a un ancla (alegre/triste/enojo/miedo/sorpresa/risa) + exaggeration/cfg/temperatura según intensidad;
+  `mexico_backend.py` arma condiciones con el ancla del personaje (`emotion_anchors/<rol>/<ancla>.wav`), modo
+  `full` por defecto (prosodia + calidad de voz del ancla) o `prosody`; sin emoción la petición es idéntica a la
+  histórica. `cineMxEmotionLab.py` eligió 18 anclas (daniel, elena, narrador × 6) por Whisper ≥ 0.75, similitud de
+  hablante y prosodia; A/B real con 18 frases nuevas (`emotion_anchors/ab_report.json`): `prosody` apenas cambia;
+  `full` cambia claro (narrador triste 198→160 Hz, sorpresa 184→272 Hz) con ~0.05 menos similitud de hablante
+  (0.75–0.89). ASR 0.88–1.00 en todas. Frontend (`mexicoLocal.ts`, `VoiceEvolutionPanel.tsx`) y
+  `generateCineMxTakes.py` envían la emoción de la línea. Pruebas: `test_cine_mx_emotions.py` 4/4, tsc OK,
+  `test:voice` OK, build OK. Límites: las métricas no miden «humanidad» (decide el oído del usuario); el susurro real
+  no sale de las anclas; risa/llanto como reacciones aparte siguen pendientes.
 - **«La presa que encendió un pueblo» (ANIMA, 2026-12-15, pedido «Haz un video corto de la presa con esas voces»):**
   trabajo SOLO en el clon local `/home/user/ANIMA_P16`, rama local `claude/presa-cine-mx` (commits a7c9558, c8f07fb;
   push a ANIMA NO autorizado → sin subir). Piezas reutilizables: `scripts/voice-lab/generateCineMxTakes.py` (tomas
