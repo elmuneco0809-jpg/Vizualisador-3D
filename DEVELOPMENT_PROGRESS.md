@@ -765,3 +765,15 @@ Tareas #13–#18. Sustituye la regla «low poly» de HP2.1.
 Encargo completo en el mensaje del usuario (22 puntos). Tareas: #20 auditoría, #21 exportación/audio, #22 navegación,
 #23 ANIMA, #24 centro de exportación/Filmoteca/móvil/rutas, #25 pruebas/informe/ZIP.
 Tamaños: App.tsx 7647 l., PedroViewport.tsx 10653 l. (no releer completos: grep + rangos).
+
+## ANIMA · Estilo caricatura (2026-12-15)
+- Pregunta del usuario: animación tipo caricatura 2D (Rick y Morty, Trabajo incógnito, Los Simpson, Mulán).
+  Decisión: primero el estilo de render compartido (cel-shading + tinta). El 2D real por piezas queda como sistema
+  futuro.
+- ANIMA (repo privado, rama `claude/presa-cine-mx`, ahora en GitHub con el permiso del usuario):
+  - `src/render/cartoonStyle.ts`: bandas planas por parche encadenado, tinta por Laplaciano de 1/z, pelo sin sombra y
+    actores a 12 fps.
+  - Integrado en `Frecuencia404Viewport` (`renderStyle`) y en el workspace (botón Estilo y `?estilo=caricatura`).
+  - Documentación: `ESTILO_CARICATURA.md`.
+- Prueba: La Presa en caricatura, exportada por la UI. Pendientes: ojos y bocas 2D, preset de proporciones caricatura,
+  líneas por normales.
