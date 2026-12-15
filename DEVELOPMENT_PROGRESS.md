@@ -61,7 +61,17 @@
   ya no promedia colores) y `PIGMENT_DEFAULTS` para especies nuevas; shader `megafauna-skin-v4` (máscaras por normal
   de mundo, patrón en metros escalado por edad, rosetas jaguar con `mgCell`, material de gola con ocelos y puntas de
   púa); rig: `frillSkin`, `hornCurve`, `frillSpikes`, `earRound`. 7 paletas distintas, retratos regenerados, prueba
-  nueva de distinción por pares + herencia (test:gen001 OK, tsc OK). Commit ANIMA e986154; re-export 9:16 en curso.
+  nueva de distinción por pares + herencia (test:gen001 OK, tsc OK). Re-exportado por la UI (~46 min): MP4
+  1080×1920 30 fps 2700 cuadros 90.02 s 122.8 MB; audio idéntico a rev1 (MD5); 33 planos revisados. Commits ANIMA
+  e986154, b3a61f9, 4997c23 (solo locales: push a ANIMA-3D-studio no autorizado).
+- **Drive (2026-12-15, pedido «todo lo nuevo velo subiendo a Google Drive incluso ANIMA actualizado voces etc»):**
+  el conector rechaza llamadas > 10 MB (~7.5 MB de archivo) → el usuario eligió «partes de 7 MB, todo + app».
+  Carpeta privada «ACTUALIZACIONES — 2026-12-15 (Presa, Cine MX emociones, GEN001)» dentro de «FER STUDIOS — ANIMA
+  3D STUDIO P16 COMPLETE (2026-12-14)»: código ANIMA (5 partes), bundles git (2 partes + extra), voces Cine MX
+  (anclas, tomas, motor; 2 partes), La presa (2 partes + vista previa 720p), GEN001 v2 (18 partes + vista previa
+  540p + extras), demos de emociones (m4a), parche de App_web (93 archivos nuevos/cambiados de 258; el resto es
+  idéntico al respaldo P16) y LEEME con comandos para unir y SHA-256. Unión verificada localmente (5/5 OK).
+  Sin pesos Cine MX (3 GB, se bajan de Hugging Face).
 - **Cine MX con emociones (ANIMA, 2026-12-15, pedido «¿Podrías mejorar nuestras voces buenas? … más humanas… con
   emociones»):** solo en el clon local `/home/user/ANIMA_P16`, rama `claude/presa-cine-mx` (commits 4fde46e, 73c2eb1,
   1bf5ad5; sin push: no autorizado). `scripts/voice-lab/cine_mx_emotions.py` mapea las 20 emociones de `VoiceActing`
