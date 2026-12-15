@@ -777,3 +777,23 @@ Tamaños: App.tsx 7647 l., PedroViewport.tsx 10653 l. (no releer completos: grep
   - Documentación: `ESTILO_CARICATURA.md`.
 - Prueba: La Presa en caricatura, exportada por la UI. Pendientes: ojos y bocas 2D, preset de proporciones caricatura,
   líneas por normales.
+
+## ANIMA STUDIO · HYBRID — motor 2D/2.5D (2026-12-15)
+El trabajo sigue en el repo privado de ANIMA, rama `claude/presa-cine-mx`, commit 990f05b. Estado detallado en `MISION_ANIMA_STUDIO_HYBRID.md` de ese repo. Aquí solo van notas; el código no se copia.
+
+**Motor 2D (Canvas)**
+- Capas con profundidad de paralaje, cámara en 9:16, 16:9, 1:1 y 4:5, y desenfoque rápido por reducción de resolución.
+- Luz 2D, efectos (rayos, arcos, chispas) y motion graphics (título, rótulo inferior, sello, cierre).
+- Línea fina de color compartida (`LineStyle2D`), a petición del usuario.
+
+**Demos hechos y medidos** (1080×1920; mezcla con limitador de anticipación −1 dBFS):
+- 01 refri, cartoon 2D, 20 s, −14.0 LUFS;
+- 02 bosque, 2.5D, 15 s, −14.2 LUFS;
+- 03 zorro, 2D, biología ficticia, narrador sin lip sync, 24.6 s, −13.9 LUFS.
+
+**Pendiente**
+- Demo 04 (ilustración 2D → 3D) con el compositor híbrido.
+- Identidad «ANIMA STUDIO».
+- Las 30 pruebas e informes.
+
+**Respaldo**: Drive, carpeta «ANIMA_STUDIO_HYBRID · Demos 01-03 + código 990f05b», en partes de 7 MB.
