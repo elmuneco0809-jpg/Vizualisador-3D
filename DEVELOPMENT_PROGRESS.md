@@ -47,7 +47,7 @@
   diálogo: agenda, visemas por amplitud), escenario de visor `presa_mirador` (`src/cinema/presaCineMx/`, presa y línea
   eléctrica compartidas de `storyProps`). Tomas: 7/7 con similitud ASR 1.00 (21.3 s de voz). Fallo encontrado y
   corregido: el visor solo pintaba con set observatorio/entrada (guarda en `renderAtTime`). tsc OK; pruebas ANIMA 6/6 +
-  nueva `test:presa` OK (30.0 s, 9 tomas de cámara, pico 93 %). Exportación 9:16 1080p desde la UI en curso.
+  nueva `test:presa` OK (30.0 s, 9 tomas de cámara, pico 93 %). Exportado desde la UI (Cinematográfico 1080p, 9:16, corto completo; 115 s de render): WebM VP9+Opus validado → MP4 H.264+AAC 1080×1920 30 fps 30.02 s 13.3 MB (`scratchpad/presa/La_presa_que_encendio_un_pueblo_CineMX.mp4`, enviado al usuario). Whisper sobre el MP4 final (con música y SFX) transcribe las 7 líneas. Ajustes tras revisar cuadros: tarde que cae (`dusk`) para que se lean las luces, halos cálidos (el naranja parecía fuego), plano medio más abierto (Elena quedaba cortada).
 - **SILLA 04/07 v2 (2026-12-08, pedido «que el video vaya acorde al audio») — ~97 %:**
   - HECHO (498/498, tsc OK): ASR offline aprobado/instalado (faster-whisper + Whisper small int8) → `sillaTranscript.ts`;
     subtítulos por palabra (`src/cinema/shared/wordSubtitles.ts`); re-dirección en 10 escenas A–J ancladas a pausas
