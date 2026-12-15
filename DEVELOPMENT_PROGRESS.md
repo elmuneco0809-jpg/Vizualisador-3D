@@ -797,3 +797,23 @@ El trabajo sigue en el repo privado de ANIMA, rama `claude/presa-cine-mx`, commi
 - Las 30 pruebas e informes.
 
 **Respaldo**: Drive, carpeta «ANIMA_STUDIO_HYBRID · Demos 01-03 + código 990f05b», en partes de 7 MB.
+
+### ANIMA STUDIO · Hybrid — fase 5 (2026-12-15, commit cd50356 en ANIMA)
+**Compositor híbrido 2D ⇄ 3D**
+- El set 3D publica cada cuadro la cámara real y la geometría de la criatura (`MegafaunaRig.sketch`).
+- La capa 2D la proyecta y dibuja encima: tinta, notas, cotas y disolución.
+- Gancho `drawHybrid2D` en el viewport 3D: va sobre el 3D y bajo subtítulos y fundido.
+
+**Demo 04 «De la lámina al mundo»**
+- Una lámina en tinta, sacada de la malla real de Kiro, se disuelve en el 3D.
+- Las anotaciones y un anillo de escaneo siguen al modelo mientras camina.
+
+**Otros cambios**
+- Identidad «ANIMA STUDIO · HYBRID ANIMATION ENGINE» en `src/brand.ts`, sin tocar rutas, almacenamiento ni formato de paquete.
+- `npm run test:hybrid`: 59 pruebas reales.
+- Informe en `ANIMA_STUDIO_HYBRID_INFORME.md`, con el estado de cada componente como hecho, prototipo o pendiente.
+
+**Pendiente**
+- 2D detrás del 3D (el renderer es opaco).
+- Selector de estilos en la UI.
+- Papel cebolla, editor vectorial, sprites, malla 2D y físicas 2D.
