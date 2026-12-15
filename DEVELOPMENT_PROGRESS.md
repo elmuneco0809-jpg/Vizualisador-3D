@@ -39,6 +39,15 @@
   «Generar pendientes» queda deshabilitado al no haber pendientes → esperar a «Preparar intervenciones»; la mezcla es
   `audio[aria-label="Mezcla de conversación"]`). Resultado: guion de 4 líneas (Narrador/Daniel/Elena Cine + Daniel
   natural Canora) → 4 tomas en 55 s con el modelo ya cargado, mezcla 15.83 s, ASR exacto en las 4, 0 errores.
+- **«La presa que encendió un pueblo» (ANIMA, 2026-12-15, pedido «Haz un video corto de la presa con esas voces»):**
+  trabajo SOLO en el clon local `/home/user/ANIMA_P16`, rama local `claude/presa-cine-mx` (commits a7c9558, c8f07fb;
+  push a ANIMA NO autorizado → sin subir). Piezas reutilizables: `scripts/voice-lab/generateCineMxTakes.py` (tomas
+  Cine MX con semillas, recorte, Whisper y similitud ≥ 0.9; manifiesto + WAV), `src/audio/prerenderedVoiceTakes.ts`
+  + `Frecuencia404Project.prerenderedTakes` + `VariantMeta.prerenderedTakesManifest` (audio real en el motor de
+  diálogo: agenda, visemas por amplitud), escenario de visor `presa_mirador` (`src/cinema/presaCineMx/`, presa y línea
+  eléctrica compartidas de `storyProps`). Tomas: 7/7 con similitud ASR 1.00 (21.3 s de voz). Fallo encontrado y
+  corregido: el visor solo pintaba con set observatorio/entrada (guarda en `renderAtTime`). tsc OK; pruebas ANIMA 6/6 +
+  nueva `test:presa` OK (30.0 s, 9 tomas de cámara, pico 93 %). Exportación 9:16 1080p desde la UI en curso.
 - **SILLA 04/07 v2 (2026-12-08, pedido «que el video vaya acorde al audio») — ~97 %:**
   - HECHO (498/498, tsc OK): ASR offline aprobado/instalado (faster-whisper + Whisper small int8) → `sillaTranscript.ts`;
     subtítulos por palabra (`src/cinema/shared/wordSubtitles.ts`); re-dirección en 10 escenas A–J ancladas a pausas
