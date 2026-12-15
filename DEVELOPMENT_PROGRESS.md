@@ -39,6 +39,19 @@
   «Generar pendientes» queda deshabilitado al no haber pendientes → esperar a «Preparar intervenciones»; la mezcla es
   `audio[aria-label="Mezcla de conversación"]`). Resultado: guion de 4 líneas (Narrador/Daniel/Elena Cine + Daniel
   natural Canora) → 4 tomas en 55 s con el modelo ya cargado, mezcla 15.83 s, ASR exacto en las 4, 0 errores.
+- **GEN001 «Generaciones Imposibles · Episodio 001» (ANIMA, 2026-12-15, pedido «hagamos un video super épico… voz
+  masculina… shaders, texturas, iluminación, ambiente… 9:16»):** solo en el clon local `/home/user/ANIMA_P16`, rama
+  `claude/presa-cine-mx` (commits 88ae669 + tempo; sin push: no autorizado). Sistemas nuevos reutilizables:
+  `src/creatureGenetics/` (genética ficticia founder/breed, crecimiento por etapas, rig de megafauna elefante↔ceratópsido,
+  piel en metros con LOD anti-alias, piel blanda en orejas/trompa, creature-lab), `src/cinema/sets/reservaNaturalSet.ts`
+  (pradera, bosque, estanque, colinas, cielo por shader, sol con sombras, pasto con viento que se encoge junto a la
+  cámara, utilería interactiva), `Frecuencia404Viewport` con `customSet` + overlay 2D (vista y exportación).
+  Producción `generacionesProduction.ts`: 33 planos contiguos / 89.2 s cortados al audio real, sol por plano, fichas
+  DATOS FICTICIOS, árbol con retratos del motor, subtítulos por palabra (amarillo: TRICERATOPS/ELEFANTE/GENERACIÓN/
+  pesos), gráfica de pesos y tarjeta final. Narrador Cine MX: 19 tomas (18 ok + 1 «revisar»: «adelante» vs «delante»),
+  tempo 0.965 con rubberband → 183.8 ppm hablando; palabras re-alineadas con Whisper (83–100 %). Pruebas:
+  `npm run test:gen001` OK, tsc OK, build OK. Informe: `/home/user/ANIMA_P16/GEN001_INFORME.md`. Exportación 9:16
+  1080×1920 en curso (UI real, Exportar → completo · 9:16 · cinematográfico).
 - **Cine MX con emociones (ANIMA, 2026-12-15, pedido «¿Podrías mejorar nuestras voces buenas? … más humanas… con
   emociones»):** solo en el clon local `/home/user/ANIMA_P16`, rama `claude/presa-cine-mx` (commits 4fde46e, 73c2eb1,
   1bf5ad5; sin push: no autorizado). `scripts/voice-lab/cine_mx_emotions.py` mapea las 20 emociones de `VoiceActing`
