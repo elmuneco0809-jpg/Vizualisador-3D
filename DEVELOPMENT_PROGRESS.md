@@ -50,8 +50,11 @@
   DATOS FICTICIOS, árbol con retratos del motor, subtítulos por palabra (amarillo: TRICERATOPS/ELEFANTE/GENERACIÓN/
   pesos), gráfica de pesos y tarjeta final. Narrador Cine MX: 19 tomas (18 ok + 1 «revisar»: «adelante» vs «delante»),
   tempo 0.965 con rubberband → 183.8 ppm hablando; palabras re-alineadas con Whisper (83–100 %). Pruebas:
-  `npm run test:gen001` OK, tsc OK, build OK. Informe: `/home/user/ANIMA_P16/GEN001_INFORME.md`. Exportación 9:16
-  1080×1920 en curso (UI real, Exportar → completo · 9:16 · cinematográfico).
+  `npm run test:gen001` OK, tsc OK, build OK. Informe: `/home/user/ANIMA_P16/GEN001_INFORME.md`. Exportado por la UI real
+  (completo · 9:16 · cinematográfico; 2444 s; un reinicio del contenedor cortó el primer intento y se repitió con
+  `dist` servido por http.server, sin cargar Chatterbox) → MP4 1080×1920 30 fps 2700 cuadros 90.0 s H.264+AAC,
+  −14.3 LUFS, pico −0.9 dBFS; fondo musical −5 dB (revelación) a −12 dB (calma) respecto a la voz. Entregado con SRT,
+  máster de narración, 19 clips, proyecto editable y retratos (commits ANIMA hasta d0b8aa8).
 - **Cine MX con emociones (ANIMA, 2026-12-15, pedido «¿Podrías mejorar nuestras voces buenas? … más humanas… con
   emociones»):** solo en el clon local `/home/user/ANIMA_P16`, rama `claude/presa-cine-mx` (commits 4fde46e, 73c2eb1,
   1bf5ad5; sin push: no autorizado). `scripts/voice-lab/cine_mx_emotions.py` mapea las 20 emociones de `VoiceActing`
