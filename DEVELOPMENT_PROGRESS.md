@@ -832,3 +832,14 @@ Solo notas: el código vive en el repo privado ANIMA-3D-studio, rama `claude/pre
      y una prueba nueva que lo detecta (relieve cercano ≤ 30 % del cuadro en tomas de paisaje).
 - Lección: revisar fotogramas del archivo exportado, no solo del visor; y medir antes de afirmar (el «28.02 s» era el
   contenedor WebM, la duración real ya era 28.0 s).
+
+## ANIMA · Archivo Insólito — «¿Y si los animales pudieran hablar un minuto?» (2026-12-16)
+(Notas; el código vive en el repo privado de ANIMA, rama `claude/presa-cine-mx`, commits d55d205 → ebd596c.)
+- Comedia 9:16 1080×1920, 30 fps, 48.0 s. La voz sola mide 40.3 s (el brief pedía 30–40 s ideal). 6 personajes y narrador con voces Cine MX diseñadas por línea (tono/formantes/tempo/EQ), todas con ASR ≥ 0.978 después de los efectos.
+- Actuación animal compartida (habla, ojos, párpados, cejas, orejas, cola) + rigs toon nuevos (hámster erguido, pez) + vestuario reutilizable (fedora, cadena de eslabones). 6 sets, 30 planos sin planos muertos (máx. 4.31 s).
+- Boca con la envolvente real de cada toma: abierta 39–61 % del habla, 3–4.2 cierres/s, cerrada en silencio.
+- Mezcla medida por buses (render con pistas en silencio): música/voz 34 % bajo el habla y 40 % en remates (automatización nueva del mezclador), SFX/voz 49 %. MP4: −12.7 LUFS, pico −0.7 dBFS.
+- La QA sobre el MP4 real encontró que los subtítulos partían frases clave («UN / SOLO MINUTO», «300 / PESOS») y que la vaca quedaba bajo el título. Se corrigió en el módulo compartido de subtítulos y en el encuadre.
+- Mejora posterior del mismo módulo: los cortes ahora se eligen por costo mínimo, no llenando a lo bruto. Prefiere fin de oración y nunca termina en artículo ni preposición. Lo usa también Génesis, y una prueba lo vigila.
+- Encuadre: la producción apunta a un ancla nominal y el set la corrige con la articulación real (ojo que da a cámara + giro vivo). Sin esto, los primeros planos de un hámster corriendo de perfil miraban a través de su cabeza.
+- Lección: medir la música como master − master sin música. La música sola no se agacha, porque el ducking necesita la voz en la cadena lateral, y daba 75 % falso.
