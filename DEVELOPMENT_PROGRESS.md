@@ -817,3 +817,18 @@ El trabajo sigue en el repo privado de ANIMA, rama `claude/presa-cine-mx`, commi
 - 2D detrás del 3D (el renderer es opaco).
 - Selector de estilos en la UI.
 - Papel cebolla, editor vectorial, sprites, malla 2D y físicas 2D.
+
+## ANIMA · Proyecto Génesis EP. 001 «El mundo vacío» (2026-12-16)
+Solo notas: el código vive en el repo privado ANIMA-3D-studio, rama `claude/presa-cine-mx`.
+- Motor de planeta persistente (PLANETA 000, semilla → registro con hash 8e9d1da0, 68.00 % de océano, 5 continentes,
+  2 lunas), canon con reglas de archivo comunitario (nombre por votación, sin fauna ni civilizaciones hasta que se decida).
+- Render planetario (atmósfera Rayleigh + Mie, nubes, océano, lunas) y 6 regiones de superficie procedurales.
+- Video 9:16 1080×1920 nativo, 30 fps, 28.0 s, narración Cine MX (176 ppm al hablar), −12.7 LUFS, pico −0.6 dBFS.
+- La QA sobre el MP4 real encontró 3 defectos que se corrigieron de raíz y se reexportó:
+  1) subtítulos: las palabras aún no dichas bajaban todo el glifo (contorno incluido) a 72 % y sobre nube, arena o roca no
+     se leían → el contorno y la sombra quedan opacos y solo se oscurece el relleno (`wordKeySubtitles.ts`, reutilizable);
+  2) rótulo «DESCONOCIDO» parpadeaba a 35 % → 70 %;
+  3) la toma de cumbres abría con una cresta nevada a 35 m tapando media pantalla → cámara movida por cálculo de silueta
+     y una prueba nueva que lo detecta (relieve cercano ≤ 30 % del cuadro en tomas de paisaje).
+- Lección: revisar fotogramas del archivo exportado, no solo del visor; y medir antes de afirmar (el «28.02 s» era el
+  contenedor WebM, la duración real ya era 28.0 s).
