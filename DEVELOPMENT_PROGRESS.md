@@ -843,3 +843,22 @@ Solo notas: el código vive en el repo privado ANIMA-3D-studio, rama `claude/pre
 - Mejora posterior del mismo módulo: los cortes ahora se eligen por costo mínimo, no llenando a lo bruto. Prefiere fin de oración y nunca termina en artículo ni preposición. Lo usa también Génesis, y una prueba lo vigila.
 - Encuadre: la producción apunta a un ancla nominal y el set la corrige con la articulación real (ojo que da a cámara + giro vivo). Sin esto, los primeros planos de un hámster corriendo de perfil miraban a través de su cabeza.
 - Lección: medir la música como master − master sin música. La música sola no se agacha, porque el ducking necesita la voz en la cadena lateral, y daba 75 % falso.
+
+## ANIMA · Microscopic Life Revolution — «La guerra dentro de tu cuerpo» EP. 001 (2026-12-17)
+Solo notas; el código vive en ANIMA-3D-studio, rama `claude/presa-cine-mx` (commits a886b77 → c504d50).
+- Video 1080×1920, 30 fps, 51.4 s: la duración la pone el MP3 maestro de ElevenLabs, que no se re-sintetizó. 30 planos anclados a palabras por ASR.
+- Biblioteca microscópica compartida (`src/microscopic/`): células, plaquetas, leucocitos, bacterias, fibrina/colágeno, señales, entornos de piel y vasos, y material orgánico con desvanecido cercano. Otras producciones la pueden usar.
+- QA de 25 puntos sobre el MP4 real: 25/25. Los resultados: −12.3 LUFS, −0.8 dBTP, 0 recortes, sincronía de 7 ms, narración = MP3 (r 0.92), sin negros ni congelados, 28/29 cortes detectados y 32 bloques de SRT. La prueba `npm run test:guerra` pasa 36/36.
+- Mezcla medida por buses: música 35 %, SFX 59 %, ambiente 31 % (el brief pedía 30–50 / 50–65 / 25–35).
+- Lecciones:
+  - `IcosahedronGeometry(r, detail)` no es recursivo: detail = segmentos por arista − 1. Con 6, la membrana quedaba facetada. Ahora hay `MEMBRANE_DETAIL` por nivel de detalle.
+  - La QA del MP4 v1 encontró que no había bacterias en cuadro justo cuando la voz decía «bacterias». Ahora una prueba lo vigila.
+  - Una cámara que baja de escala tiene que ir por dentro de la geometría (la ranura del corte). Si cruza la pared, sale un cuadro de color plano.
+  - Los cuadros limpios para la miniatura se capturan del canvas, con todo lo demás oculto. El contenedor tiene encima la barra del reproductor.
+- Puntos débiles documentados:
+  - transición Z1 casi lisa;
+  - tramado del desvanecido cercano;
+  - M3 como degradado;
+  - fibras rotas que parecen dedos;
+  - el cielo de B1 es plano;
+  - el neutrófilo N1 se ve blando.
