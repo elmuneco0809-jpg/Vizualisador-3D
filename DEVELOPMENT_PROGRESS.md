@@ -880,3 +880,17 @@ Solo notas, sin cambios de código.
   - CR04 «La gallina y el microondas» / Ruta 7 (31.6 s, 21 tomas).
   Abren sin errores en Chromium. Su código fuente no está en GitHub. El HTML de CR03/CR04 trae fuente legible; el de CR02 está minificado.
 - Límite: el conector de Drive no baja archivos de más de 10 MB, así que los ZIP de CR02–CR04 no se pueden traer a una sesión en la nube.
+
+## ANIMA · Herramientas de producción en el repo + script de arranque del entorno (2026-12-20)
+- Los scripts del scratchpad pasaron a `ANIMA-3D-studio/Codigo_fuente/tools/produccion/`, con README en español, en la rama `claude/presa-cine-mx` (5210e45, 2a2b605). Se agregó un `CLAUDE.md` en la raíz de ANIMA.
+- Pruebas reales, todas sobre la entrega de la guerra:
+  - `qa_mp4.py`: 21/21.
+  - `miniatura.py` reproduce la miniatura original (diferencia media 0.33/255).
+  - `drive_partes.sh`: 13 partes, unión verificada por SHA-256 y vista previa de 6.2 MB.
+  - `cuadros.cjs` captura el lienzo.
+  - `transcribir.py` con el modelo nuevo: 12 s de audio en 4.8 s.
+- Script de arranque aprobado por el usuario en el entorno «ANIMA 3D Studio»: fonts-inter, faster-whisper/pillow/numpy, Whisper small en `/opt/anima/whisper-small` (con `HF_HUB_DISABLE_XET=1`) y `npm ci` en `*/Codigo_fuente`.
+  - Corrido completo aquí: 29 s, exit 0.
+  - Después del reinstalado: tsc, test:guerra (36), test:portrait y build siguen bien.
+  - Queda sin probar hasta que arranque una sesión nueva.
+- Limitación: la rama default del repo es la app vieja de AI Studio, y `public/` (unos 650 MB) solo sale del ZIP privado de Drive.
