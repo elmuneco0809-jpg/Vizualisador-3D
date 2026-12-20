@@ -862,3 +862,21 @@ Solo notas; el código vive en ANIMA-3D-studio, rama `claude/presa-cine-mx` (com
   - fibras rotas que parecen dedos;
   - el cielo de B1 es plano;
   - el neutrófilo N1 se ve blando.
+
+## ANIMA · Revisión de las actualizaciones CR01–CR04 (2026-12-20)
+Solo notas, sin cambios de código.
+- **CR01 «Character Revolution»** está en GitHub, rama `fer/character-revolution`, commit 6a29470, encima de c504d50. Trae:
+  - la pestaña Reparto en Human Studio, con 20 identidades;
+  - un rig facial opcional (`portrait-1`) con ojos, piel y diálogo propios;
+  - la prueba `test:portrait` y el script `restoreP16.py`.
+- Verificado aquí sobre CR01:
+  - tsc limpio;
+  - test:portrait y las 12 suites anteriores con salida 0 (Génesis 49, Animales 38, Guerra 36, etc.);
+  - `npm run build` sin errores;
+  - la pestaña Reparto carga sin errores en la consola.
+- **CR02, CR03 y CR04** solo están en Drive, en «Historial de versiones». Son reproductores HTML independientes (three r187), cada uno encima del anterior, con MP4 y ZIP:
+  - CR02 Humanos («Lo que papá no dijo»);
+  - CR03 «Titán — Hipertrofia felina» (87.4 s, 22 escenas);
+  - CR04 «La gallina y el microondas» / Ruta 7 (31.6 s, 21 tomas).
+  Abren sin errores en Chromium. Su código fuente no está en GitHub. El HTML de CR03/CR04 trae fuente legible; el de CR02 está minificado.
+- Límite: el conector de Drive no baja archivos de más de 10 MB, así que los ZIP de CR02–CR04 no se pueden traer a una sesión en la nube.
