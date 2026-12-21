@@ -894,3 +894,23 @@ Solo notas, sin cambios de código.
   - Después del reinstalado: tsc, test:guerra (36), test:portrait y build siguen bien.
   - Queda sin probar hasta que arranque una sesión nueva.
 - Limitación: la rama default del repo es la app vieja de AI Studio, y `public/` (unos 650 MB) solo sale del ZIP privado de Drive.
+
+## 2026-12-21 · ANIMA Movimiento R1 «calidad tipo PC» (repo ANIMA-3D-studio, rama claude/presa-cine-mx, 5a9c8e0)
+- El módulo compartido `src/humanStudio/motionQuality/` reúne:
+  - curvas C2;
+  - overlap con resortes deterministas;
+  - IK de pierna con bisagra;
+  - `footPlants` por pie;
+  - arranque y frenado con paso de cierre;
+  - medidores;
+  - perfiles `movil` y `pc`.
+- Demo `motion-lab.html` con Elena, antes y después:
+  - patinado al caminar y frenar: 7.33 → 1.63 cm; al arrancar: 2.23 → 0.21 cm;
+  - pico de aceleración de la cabeza: 33 → 31 rad/s² (la primera versión daba 98 por un salto de velocidad en la curva; ya corregido).
+- Pendientes:
+  - el giro del planificador de asiento patina 2.4 cm, igual antes y después;
+  - en plena marcha quedan unos 1.6 cm, por la zancada del núcleo HP2.2;
+  - ninguna producción usa todavía `pc`.
+- Pruebas: `test:movimiento` pasa 23 comprobaciones y las 14 suites están en verde.
+- Drive: la carpeta «Movimiento R1 calidad PC» tiene el video (5.7 MB), el zip delta del código, el informe, el LEEME y las sumas SHA-256.
+- Hoja de ruta completa (rondas 1 a 5 y extras de PC) en `MISION_ANIMACION_PC.md`.
