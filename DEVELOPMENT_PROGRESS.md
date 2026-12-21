@@ -933,3 +933,12 @@ Solo notas, sin cambios de código.
 - Nuestras mejoras pasaron a la rama `claude/anima-140-movimiento` (en ANIMA-3D-studio) por cherry-pick, sin conflictos: herramientas, skills, MOV R1 y colisiones R2a.
 - Verificado: tsc limpio, las 15 suites pasan (incluida test:retrato) y el build sale bien.
 - No se tocó `main`.
+
+## ANIMA · Cine MX Emoción v2 (2026-12-21)
+Commit 7d57b9a, rama `claude/anima-140-movimiento`.
+
+- Hallazgo: el juez emotion2vec+ oye neutrales las anclas de emoción v1. Evolucionarlas no lo cambió, así que no se adoptaron.
+- Nuevo por defecto: susurro real (capa WORLD).
+- Experimental: llanto, grito y miedo.
+- Nuevo: `vozActuada.py` convierte la actuación grabada por el usuario a la voz de un personaje. Es el camino recomendado.
+- Informe: `INFORME_VOZ_EMOCION_V2.md`. También está en Drive, en «Cine MX Emoción v2».
