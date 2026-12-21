@@ -927,3 +927,9 @@ Solo notas, sin cambios de código.
   - `solveHingeChain` usaba el eje del codo con pronación y fallaba por 11 cm.
 - Pendiente: colisiones mano↔mano, brazo↔brazo y mano↔objetos del set.
 - Pruebas: `test:movimiento` pasa 29 comprobaciones y las 14 suites están en verde.
+
+## ANIMA 1.4.0 en `main` (2026-12-21)
+- El usuario subió ANIMA 1.4.0 a `main` (105aac8): trae Retrato Cine y La recepción.
+- Nuestras mejoras pasaron a la rama `claude/anima-140-movimiento` (en ANIMA-3D-studio) por cherry-pick, sin conflictos: herramientas, skills, MOV R1 y colisiones R2a.
+- Verificado: tsc limpio, las 15 suites pasan (incluida test:retrato) y el build sale bien.
+- No se tocó `main`.
