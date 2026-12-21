@@ -914,3 +914,16 @@ Solo notas, sin cambios de código.
 - Pruebas: `test:movimiento` pasa 23 comprobaciones y las 14 suites están en verde.
 - Drive: la carpeta «Movimiento R1 calidad PC» tiene el video (5.7 MB), el zip delta del código, el informe, el LEEME y las sumas SHA-256.
 - Hoja de ruta completa (rondas 1 a 5 y extras de PC) en `MISION_ANIMACION_PC.md`.
+
+## 2026-12-21 · ANIMA MOV R2a: colisiones del cuerpo (ANIMA-3D-studio, claude/presa-cine-mx, 6101dbc)
+- `motionQuality/selfCollision.ts`:
+  - el cuerpo se mide por hueso dominante, con ropa y sin pelo;
+  - la mano que entra en el cuerpo sale (se mueve la muñeca); si es el antebrazo el que roza, se abre el codo;
+  - todas las decisiones son continuas.
+- Va activa por defecto en todas las rutas del rig; `frame.selfCollision=false` la apaga.
+- Resultado en la demo de Elena: penetración de 64.7 → 2.3 mm, y de 57 cuadros con más de 5 mm → 0.
+- Dos defectos de fondo corregidos:
+  - el planificador de asiento hacía apuntar la mano a la coronilla al inclinarse;
+  - `solveHingeChain` usaba el eje del codo con pronación y fallaba por 11 cm.
+- Pendiente: colisiones mano↔mano, brazo↔brazo y mano↔objetos del set.
+- Pruebas: `test:movimiento` pasa 29 comprobaciones y las 14 suites están en verde.
